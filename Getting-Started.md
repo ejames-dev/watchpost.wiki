@@ -9,6 +9,15 @@
 Dependency installation can require internet access.
 Watchpost itself runs offline and does not require Nmap, an account, or an API key.
 
+## Install from PyPI
+
+To use Watchpost with your own saved scans, install the published package into a virtual environment:
+`python3 -m venv .venv && .venv/bin/python -m pip install 'watchpost-cli==0.0.1'`
+
+The PyPI package is named `watchpost-cli`. The package named `watchpost` belongs to an unrelated project.
+The installed command is `.venv/bin/watchpost`. Only Python is required for this method.
+The package does not include the synthetic example files, so the demo below uses the repository.
+
 ## Install from the repository
 
 ```bash

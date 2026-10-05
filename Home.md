@@ -10,7 +10,7 @@ It does not launch scans, upload data, or decide whether a network is secure.
 
 | Guide | What you will do |
 |---|---|
-| [Getting started](https://github.com/ejames-dev/watchpost/wiki/Getting-Started) | Install from the repository and run the offline demo |
+| [Getting started](https://github.com/ejames-dev/watchpost/wiki/Getting-Started) | Install from PyPI or the repository and run the offline demo |
 | [Reading reports](https://github.com/ejames-dev/watchpost/wiki/Reading-Reports) | Separate explicit changes from missing observations |
 | [Scenarios](https://github.com/ejames-dev/watchpost/wiki/Scenarios) | Practice expected deployment, backend exposure, and incomplete-scan reviews |
 | [Troubleshooting and safety](https://github.com/ejames-dev/watchpost/wiki/Troubleshooting-and-Safety) | Resolve validation errors without weakening the evidence rules |
@@ -34,14 +34,14 @@ Matching XML metadata alone cannot establish those conditions.
 
 ## Project status
 
-Inspection, comparison, Markdown reporting, and the three synthetic walkthroughs are implemented on `main`.
-Preparation for v0.1.0 is in progress. A prepared version is not a published release.
-See [GitHub Releases](https://github.com/ejames-dev/watchpost/releases) for published versions.
+Watchpost v0.0.1 is published on [PyPI](https://pypi.org/project/watchpost-cli/0.0.1/) as `watchpost-cli`.
+See its [GitHub release notes](https://github.com/ejames-dev/watchpost/releases/tag/v0.0.1).
+It includes inspection, comparison, Markdown reporting, and the three synthetic walkthroughs.
 
 This wiki is a guide to `main`.
 The [repository README](https://github.com/ejames-dev/watchpost/blob/main/README.md) and
 [version-controlled documentation](https://github.com/ejames-dev/watchpost/tree/main/docs) are the source of truth.
-For a specific release, use the documentation at its tag.
+For a specific release, use the documentation at its tag, such as [v0.0.1](https://github.com/ejames-dev/watchpost/tree/v0.0.1).
 
 ## Core rule
 
