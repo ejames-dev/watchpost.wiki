@@ -2,6 +2,10 @@
 
 ## Common errors
 
+Run `watchpost inspect` on each snapshot first.
+Its pre-flight shows the scan metadata that `compare` checks and says whether the file passes the checks that need only one snapshot.
+When `compare` refuses a pair, the error names the values that differ.
+
 | Error or situation | What to do |
 |---|---|
 | Missing `--confirm-same-context` | Confirm location, intended targets, and remaining settings before using the flag |
@@ -9,9 +13,12 @@
 | Malformed XML or unsupported encoding | Obtain a complete, supported XML export |
 | Scan not confirmed complete | Use a successfully finished export |
 | Host scan incomplete (timeout) | Investigate the interruption and obtain a completed export |
-| Scan methods or Nmap versions differ | Choose snapshots with matching supported metadata |
-| TCP port coverage differs | Use snapshots with identical declared coverage |
-| Reversed or overlapping scan windows | Supply the earlier scan first and use non-overlapping windows |
+| Unrecognized Nmap reason or host status | Use an unmodified Nmap export. These values must be simple Nmap tokens such as `syn-ack` or `up` |
+| Declared TCP port count does not match | The error shows both counts. Use the export's original scan metadata |
+| Explicit observations outside the declared coverage | The error names the address and ports. Use an unmodified export |
+| Scan methods or Nmap versions differ | The error names both values. Choose snapshots with matching supported metadata |
+| TCP port coverage differs | The error lists the ports only one scan covers. Use snapshots with identical declared coverage |
+| Reversed or overlapping scan windows | The error shows both scan times. Supply the earlier scan first and use non-overlapping windows |
 | Report destination already exists | Choose a new filename without deleting human notes |
 | Cannot save report | Use an existing, writable directory on a filesystem with hard-link support |
 

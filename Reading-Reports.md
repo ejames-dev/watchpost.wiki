@@ -27,6 +27,17 @@ Grouped `<extraports>` counts do not become explicit per-port observations.
 Address and port differences are separate counts.
 One address difference plus several port differences does not mean several separate incidents.
 
+## Reasons and host status
+
+Each finding quotes the reason Nmap recorded for each port state, such as `conn-refused` or `syn-ack`.
+A **Host status** line shows what Nmap recorded about the host in each snapshot, such as `up`, reason `user-set`.
+
+- These values are copied from the XML. They show how Nmap classified a record, not why anything changed.
+- A host recorded as `down` still leaves its missing ports `not observed`, not closed.
+- `user-set` means Nmap was told to treat the host as up, for example with `-Pn`. It does not show that the host responded.
+- `no reason recorded` and `status not recorded` mean the XML did not include that value.
+- A change in host status or reason alone is not counted as a difference.
+
 ## Read states literally
 
 - `open`: the supplied scan reports the port as open from that scan location.
@@ -39,7 +50,7 @@ Watchpost does not relabel uncertain states as confirmed open or closed.
 
 ## Review the evidence
 
-1. Read the earlier and later evidence for each finding.
+1. Read the earlier and later evidence, recorded reasons, and host status for each finding.
 2. Confirm address assignments using separate asset records.
 3. Compare the observation with the intended deployment and access policy.
 4. Check listening interfaces and applicable firewall rules.
@@ -57,7 +68,8 @@ No observed changes in explicit IPv4/TCP records.
 ```
 
 This is not a safety verdict.
-Watchpost does not compare hostnames, service names, script results, host status, or grouped states.
+Watchpost does not compare hostnames, service names, script results, or grouped states.
+Host status and reasons appear beside findings but are not compared.
 
 [Practice the three scenarios →](https://github.com/ejames-dev/watchpost/wiki/Scenarios)
 

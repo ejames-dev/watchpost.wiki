@@ -36,8 +36,22 @@ uv run --offline watchpost inspect examples/baseline.xml
 ```
 
 The command lists explicit IPv4 addresses and TCP port states in numerical order.
+Each address shows the host status Nmap recorded, and each state shows the reason Nmap recorded,
+such as `open (syn-ack)`.
 It does not expand grouped port counts into individual observations.
 All bundled addresses and states are fictional.
+
+The output ends with a comparison pre-flight for that file alone:
+
+```text
+Comparison pre-flight (this file only):
+  UTC window: 2026-01-01T00:00:00+00:00 -> 2026-01-01T00:00:01+00:00
+  Scan: TCP connect; Nmap 7.95; 4 declared ports: 22, 80, 443, 3000
+  Ready to compare: yes. compare also checks the other file and requires --confirm-same-context.
+```
+
+Run `inspect` on each of your own snapshots before comparing them.
+If a file is unsuitable, the pre-flight prints `Ready to compare: no` with the reason.
 
 ## Compare two snapshots
 
@@ -49,12 +63,17 @@ uv run --offline watchpost compare examples/baseline.xml examples/after.xml \
 Expected finding:
 
 ```text
-STATE CHANGE 192.0.2.10 3000/tcp: closed -> open
+STATE CHANGE 192.0.2.10 3000/tcp: closed (conn-refused) -> open (syn-ack)
+  Host status: up (user-set) -> up (user-set)
 ```
+
+The values in parentheses are the reasons Nmap recorded.
+They show how Nmap classified each record, not why the port changed.
 
 The flag records your confirmation of matching scan context.
 For real inputs, confirm the location, intended targets, and remaining settings before you use it.
 The flag does not override failed validation.
+If the snapshots are incompatible, the error names what differs, such as both Nmap versions.
 
 ## Save a report
 
