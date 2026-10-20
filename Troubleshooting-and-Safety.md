@@ -21,6 +21,7 @@ When `compare` refuses a pair, the error names the values that differ.
 | Reversed or overlapping scan windows | The error shows both scan times. Supply the earlier scan first and use non-overlapping windows |
 | Report destination already exists | Choose a new filename without deleting human notes |
 | Cannot save report | Use an existing, writable directory on a filesystem with hard-link support |
+| Browser page could not load the Python runtime | Reload the page. Check your connection and any extension that blocks scripts or WebAssembly |
 
 Equal scan windows with identical supported observations are allowed for self-comparison.
 User confirmation never bypasses an incompatible input.
@@ -42,6 +43,7 @@ It does not infer closure from grouped counts.
 - One TCP connect or SYN scan per snapshot for comparison.
 - Inputs up to 10 MiB.
 - Linux/Ubuntu WSL report output using a non-replacing hard link.
+- Browser reports are ordinary downloads named `watchpost-report.md`. Your browser decides how to name repeat downloads.
 
 The parser rejects unsafe XML entities and external entity references.
 This is not full Nmap schema validation.
@@ -54,6 +56,7 @@ Live scanning, scheduling, dashboards, packet capture, UDP, IPv6, vulnerability 
 - Keep real XML inputs in the Git-ignored `scans/` directory.
 - Keep generated reports and notes in the Git-ignored `reports/` directory.
 - Review every file before sharing it. Reports contain addresses, ports, paths, and timestamps.
+- The browser version keeps scan files in the tab, but copied and downloaded reports still contain network details.
 - Never publish credentials, private inventories, or real scan results to this public wiki.
 
 Git ignore rules are not encryption or access controls.

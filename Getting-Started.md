@@ -2,12 +2,31 @@
 
 ## Requirements
 
+The [browser version](https://getwatchpost.dev) needs only a current web browser.
+The command-line tool needs:
+
 - Linux or Ubuntu WSL.
 - Python 3.11 or newer. CI covers Python 3.11, 3.12, and 3.13.
 - [uv](https://docs.astral.sh/uv/) and Git.
 
 Dependency installation can require internet access.
 Watchpost itself runs offline and does not require Nmap, an account, or an API key.
+
+## Use the browser version
+
+Open <https://getwatchpost.dev>. Nothing is installed.
+
+1. Choose or drop the earlier scan, then the later scan. Each must be an Nmap XML export of 10 MiB or less.
+2. Confirm that both scans used the same scan location, intended targets, and other Nmap settings.
+3. Select **Compare**. Copy the report, or download it as `watchpost-report.md`.
+
+The page runs Watchpost's own Python code in your browser with [Pyodide](https://pyodide.org/).
+Every file it needs comes from the same site.
+Scan files stay in the browser tab: there is no upload endpoint, and the page's content security policy blocks requests to other sites.
+
+The browser version runs `compare` only. Use the command-line tool for `inspect` and its pre-flight.
+Browser reports name source files by filename only, not by their local paths.
+Use it only with scans of networks you own or have permission to assess.
 
 ## Install from PyPI
 
